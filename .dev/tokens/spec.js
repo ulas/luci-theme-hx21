@@ -31,9 +31,9 @@ const common = {
   // foreground-based alphas flip with the mode and vanish on the fixed bed.
   terminal_hover: ["alpha", "terminal_foreground", 0.06],
   // Shared derived
-  muted_foreground: ["mix", "text", "bg", 0.57],
+  muted_foreground: ["mix", "text", "bg", 0.62],
   secondary_foreground: ["mix", "text", "bg", 0.85],
-  sidebar_muted: ["mix", "text", "bg", 0.57],
+  sidebar_muted: ["mix", "text", "bg", 0.62],
   focus_ring: ["alpha", "brand", 0.5],
 };
 
@@ -41,14 +41,14 @@ export const DERIVATIONS = {
   light: {
     ...common,
     muted: ["shade", "bg", -0.035],
-    secondary: ["shade", "bg", -0.05],
+    secondary: ["const", "var:beige"], // ikincil butonlar/yüzeyler = bej
     label_surface: ["shade", "bg", -0.022],
     border: ["mix", "text", "bg", 0.11],
     panel_border: ["const", "var:border"],
-    primary_hover: ["shade", "brand", 0.06],
+    primary_hover: ["shade", "brand", -0.06],
     sidebar_accent: ["shade", "bg", -0.04],
-    sidebar_active_bg: ["alpha", "brand", 0.12],
-    sidebar_active_fg: ["shade", "brand", -0.08],
+    sidebar_active_bg: ["const", "var:beige"], // aktif menü vurgusu = bej
+    sidebar_active_fg: ["const", "var:text"], // bej üstünde ink metin
     sidebar_border: ["const", "var:border"],
     terminal_bg: ["const", "oklch(0.14 0.02 264)"],
     warning_soft_fg: ["const", "oklch(0.42 0.12 75)"],
