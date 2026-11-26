@@ -30,20 +30,20 @@ kaldırıldı. Modem arayüzü (h173 dash) tamamen ayrıdır.
 
 ## Ne değişti (dosya bazında)
 
-- `ucode/template/themes/shadcn/header.ut` — üst bar + iki seviyeli gövde; dark
+- `ucode/template/themes/hx21/header.ut` — üst bar + iki seviyeli gövde; dark
   pre-paint, sidebar cache replay ve tema düğmesi kaldırıldı; `data-darkmode="false"`.
-- `ucode/template/themes/shadcn/footer.ut` — `#app-body` kapanışı; no-reload
-  router (`router-shadcn`) artık yüklenmiyor (klasik tam sayfa gezinme).
-- `.dev/src/resource/menu-shadcn.js` — `renderTopMenu` (üst bölüm menüsü) +
+- `ucode/template/themes/hx21/footer.ut` — `#app-body` kapanışı; no-reload
+  router (`router-hx21`) artık yüklenmiyor (klasik tam sayfa gezinme).
+- `.dev/src/resource/menu-hx21.js` — `renderTopMenu` (üst bölüm menüsü) +
   `renderSidebarNav` artık yalnız aktif bölümün alt-menüsünü basar; önbellek no-op.
-- `.dev/src/resource/sidebar-shadcn.js` — sadeleşti: dark toggle/masaüstü daraltma
+- `.dev/src/resource/sidebar-hx21.js` — sadeleşti: dark toggle/masaüstü daraltma
   yok; yalnız (gerekirse) mobil çekmece.
 - `.dev/src/media/_topbar.css` — üst bar + yatay menü + sol alt-menü yerleşimi.
 - `.dev/tokens/defaults.js`, `.dev/src/media/inter.css`, `.dev/scripts/gen-tokens.js`
   — palet + Montserrat.
 
 Denetimler: WCAG AA kontrast ✓, çalışma-zamanı renk fonksiyonu yok ✓, 23/23 test ✓.
-Gerçek `menu-shadcn.js` mock LuCI ağacında render edilip masaüstü + mobilde
+Gerçek `menu-hx21.js` mock LuCI ağacında render edilip masaüstü + mobilde
 görsel doğrulandı.
 
 ## Yeniden derleme
@@ -52,7 +52,7 @@ görsel doğrulandı.
 cd .dev
 pnpm install                 # Node >=22.12
 # palet: tokens/defaults.js  |  yerleşim: src/media/_topbar.css + src/resource/*.js
-pnpm build                   # → htdocs/luci-static/shadcn/
+pnpm build                   # → htdocs/luci-static/hx21/
 ```
 
 ## Kurulum
@@ -68,10 +68,10 @@ make package/luci-theme-shadcn/compile V=s
 
 ### B) Derlemeden hızlı deneme (cihaza doğrudan kopyala)
 ```sh
-scp -r htdocs/luci-static/shadcn         root@192.168.1.1:/www/luci-static/
+scp -r htdocs/luci-static/hx21         root@192.168.1.1:/www/luci-static/
 scp    htdocs/luci-static/resources/*.js root@192.168.1.1:/www/luci-static/resources/
-scp -r ucode/template/themes/shadcn      root@192.168.1.1:/usr/share/ucode/luci/template/themes/
-ssh root@192.168.1.1 "uci set luci.themes.Shadcn=/luci-static/shadcn; \
-  uci set luci.main.mediaurlbase=/luci-static/shadcn; uci commit luci"
+scp -r ucode/template/themes/hx21      root@192.168.1.1:/usr/share/ucode/luci/template/themes/
+ssh root@192.168.1.1 "uci set luci.themes.HX21=/luci-static/hx21; \
+  uci set luci.main.mediaurlbase=/luci-static/hx21; uci commit luci"
 ```
-Ardından LuCI'de **System → Design**'dan "Shadcn" seçilir.
+Ardından LuCI'de **System → Design**'dan "HX21" seçilir.

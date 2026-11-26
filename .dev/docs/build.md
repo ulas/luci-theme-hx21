@@ -4,12 +4,12 @@
 
 | source                              | output                                                                                 |
 | ----------------------------------- | -------------------------------------------------------------------------------------- |
-| `.dev/src/media/main.css`           | `htdocs/luci-static/shadcn/main.css`                                                   |
-| `.dev/src/media/login.css`          | `htdocs/luci-static/shadcn/login.css`                                                  |
-| `.dev/src/resource/*.js`            | `htdocs/luci-static/resources/*.js` (`menu-shadcn`, `sidebar-shadcn`, `router-shadcn`) |
-| `.dev/src/media/patches/*`          | `htdocs/luci-static/shadcn/patches/*` (see [patches.md](patches.md))                   |
-| `.dev/public/shadcn/`               | `htdocs/luci-static/shadcn/` — icons/images copied as-is                               |
-| `ucode/template/themes/shadcn/*.ut` | not processed by Vite; pushed to a device via the SSH dev plugin                       |
+| `.dev/src/media/main.css`           | `htdocs/luci-static/hx21/main.css`                                                   |
+| `.dev/src/media/login.css`          | `htdocs/luci-static/hx21/login.css`                                                  |
+| `.dev/src/resource/*.js`            | `htdocs/luci-static/resources/*.js` (`menu-hx21`, `sidebar-hx21`, `router-hx21`) |
+| `.dev/src/media/patches/*`          | `htdocs/luci-static/hx21/patches/*` (see [patches.md](patches.md))                   |
+| `.dev/public/hx21/`               | `htdocs/luci-static/hx21/` — icons/images copied as-is                               |
+| `ucode/template/themes/hx21/*.ut` | not processed by Vite; pushed to a device via the SSH dev plugin                       |
 
 `htdocs/` is generated output checked into git. Rebuild it with `pnpm build`, or trigger the manual `frontend-assets-build.yml` workflow, which builds and commits `htdocs/**`.
 
@@ -29,7 +29,7 @@ See [navigation-loading.md](navigation-loading.md) for the integration details.
 
 All env vars are optional. `VITE_OPENWRT_HOST` is the bare router address (default `192.168.1.1`); the web proxy target and the `.ut`-sync SSH target (`root@<hostname>`) both derive from it — key selection etc. belongs in `~/.ssh/config`.
 
-`ucode/template/themes/shadcn/*.ut` is pushed whole to `/usr/share/ucode/luci/template/themes/shadcn/` on dev-server startup and on every save (tar over ssh stdin), and `/cgi-bin` page loads wait for in-flight pushes.
+`ucode/template/themes/hx21/*.ut` is pushed whole to `/usr/share/ucode/luci/template/themes/hx21/` on dev-server startup and on every save (tar over ssh stdin), and `/cgi-bin` page loads wait for in-flight pushes.
 
 `pnpm setup:router` writes all of that to `.env` and installs the SSH key on the device in one shot (`pnpm setup:router <ip>` to run non-interactively; safe to re-run after a reflash).
 

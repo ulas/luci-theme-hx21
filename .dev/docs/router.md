@@ -2,16 +2,16 @@
 
 > The router now ships from `@eamonxg/luci-theme-devkit` (`runtime/router.js`,
 > page-scoped patches in `runtime/patches.js`), built into
-> `resources/router-shadcn.js` by its Vite plugin; this theme keeps only the
-> markers, the `luci-navigate` listener in `menu-shadcn.js` and the CSS. The
+> `resources/router-hx21.js` by its Vite plugin; this theme keeps only the
+> markers, the `luci-navigate` listener in `menu-hx21.js` and the CSS. The
 > design below is unchanged; the devkit copy is the maintained one.
 
 How the theme turns a menu click into an in-document view swap instead of a
 full page load, where it deliberately does not, and the invariants a router
-inside LuCI has to keep. Source: `.dev/src/resource/router-shadcn.js`,
-requested from `footer.ut` in parallel with `menu-shadcn.js`; the router waits for the menu instance and shared menu tree before installing navigation handlers. **No changes to luci-base
+inside LuCI has to keep. Source: `.dev/src/resource/router-hx21.js`,
+requested from `footer.ut` in parallel with `menu-hx21.js`; the router waits for the menu instance and shared menu tree before installing navigation handlers. **No changes to luci-base
 or to any view** — the router is additive theme JS plus small template hooks
-(a patch manifest, `data-shadcn-*` markers on the stylesheets header.ut
+(a patch manifest, `data-hx21-*` markers on the stylesheets header.ut
 itself renders, the asset version, a focusable `#maincontent`).
 
 Ported from `luci-theme-aurora`'s `router-aurora.js` and kept in step with it
@@ -19,7 +19,7 @@ Ported from `luci-theme-aurora`'s `router-aurora.js` and kept in step with it
 the Turbo-shaped progress bar, no focus ring on the landmark); the kernel,
 resolver, teardown and gates are the same code, and the
 theme-specific parts — hostname/title format, the sidebar sync in
-`menu-shadcn.js`, `#maincontent` being the scroller — are the only
+`menu-hx21.js`, `#maincontent` being the scroller — are the only
 divergences, each called out below.
 
 ## At a glance
@@ -159,7 +159,7 @@ would double the surface of everything below.
 
 | Feature                                                                                                                                             | Used for                                                 | Required?      | Chrome / Edge | Safari          | Firefox        | Without it                                                                                                               |
 | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------------- | ------------- | --------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Navigation API (`navigation.addEventListener('navigate')`, `NavigateEvent.intercept()`, `event.destination/signal`, `navigation.navigate()/back()`) | the whole router                                         | **yes — gate** | 105+ (2022)   | 26.2+ (2026-01) | 147+ (2026-01) | `router-shadcn.js` is not even loaded (`footer.ut` checks `window.navigation`); the theme is the plain MPA it was before |
+| Navigation API (`navigation.addEventListener('navigate')`, `NavigateEvent.intercept()`, `event.destination/signal`, `navigation.navigate()/back()`) | the whole router                                         | **yes — gate** | 105+ (2022)   | 26.2+ (2026-01) | 147+ (2026-01) | `router-hx21.js` is not even loaded (`footer.ut` checks `window.navigation`); the theme is the plain MPA it was before |
 | `document.startViewTransition()` (same-document)                                                                                                    | crossfade at the swap                                    | no             | 111+          | 18+             | 144+           | swap without animation; also off under `prefers-reduced-motion`                                                          |
 | `fetch(url, { priority: 'low' })`                                                                                                                   | hover module prewarm                                     | no             | 101+          | 17.2+           | 132+           | the option is ignored, the fetch still runs at default priority                                                          |
 | `MutationObserver`, `DOMParser`, `WeakSet`, `URL`, `Element.replaceWith`, `:scope`, `matchMedia`, optional chaining / `??=`                         | render completion, template shells, poison gate, staging | yes            | ≥ 85          | ≥ 14            | ≥ 79           | all inside the theme's declared floor (Chrome 111 / Safari 16.4 / Firefox 128)                                           |
@@ -219,7 +219,7 @@ Live verification so far: the aurora build of this router on OpenWrt
 SNAPSHOT r0-20d94d5 (2026-08, mediatek/filogic) and an earlier SNAPSHOT on
 ipq60xx. 23.05 / 24.10 / 25.12 by branch source only, not on device.
 
-That list is also executable: `contract()` in `router-shadcn.js` looks every
+That list is also executable: `contract()` in `router-hx21.js` looks every
 one of those surfaces up at boot (`L.view`, `L.require`, `L.dom.content`,
 `L.env.{base_url,resource,media}`, `L.Request.addInterceptor`,
 `L.uci.{load,unload,state}`, `rpc.addInterceptor`,
@@ -364,7 +364,7 @@ handler in order:
      indicator is unaffected.
    - bare `setInterval`s registered since the router booted are cleared
      (`setInterval`/`clearInterval` are hooked in `__init__`, i.e. when
-     `L.require('router-shadcn')` instantiates the class; `poll.timer`, the
+     `L.require('router-hx21')` instantiates the class; `poll.timer`, the
      one interval `L.Poll` owns, is skipped). `setTimeout` and rAF are
      **not** touched: the
      core keeps tooltips, notification timeouts and a request timeout on
@@ -412,7 +412,7 @@ handler in order:
    under a read-only group. The tree object is not mutated (`nodespec` is a
    copy). `data-page` keys `ui.tabs` session state and the theme's
    page-scoped CSS.
-4. **Chrome.** `menu-shadcn.js` exposes `syncRoute()`: it re-marks the
+4. **Chrome.** `menu-hx21.js` exposes `syncRoute()`: it re-marks the
    sidebar's `.active` item/sub-item/logout from `L.env.dispatchpath` with
    the same longest-link-prefix rule header.ut's pre-paint replay uses on
    the cached markup, opens the active accordion group and closes the rest

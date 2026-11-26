@@ -16,7 +16,7 @@ Built CSS keeps Tailwind's native `@layer` structure. Theme partials (`_base.css
 
 ## Dark mode
 
-`@custom-variant dark` keyed on `[data-darkmode=true]`, set by an inline script in `header.ut` before paint (reads `localStorage['shadcn.theme']`) to avoid a flash of the wrong theme.
+`@custom-variant dark` keyed on `[data-darkmode=true]`, set by an inline script in `header.ut` before paint (reads `localStorage['hx21.theme']`) to avoid a flash of the wrong theme.
 
 ## Responsive breakpoints
 
@@ -25,4 +25,4 @@ Use Tailwind's standard breakpoint modifiers (primarily `max-md:` for mobile and
 ## Icons, two sources
 
 - `.dev/src/assets/icons/` (Lucide SVGs) are referenced from CSS via the `@assets` alias as `mask-image`/`mask`, so they inherit `currentColor`.
-- `.dev/public/shadcn/icons/` are SVGs referenced directly via `<img>`/JS (sidebar, menu, login, theme toggle) and copied verbatim to `htdocs/luci-static/shadcn/icons/`.
+- `.dev/public/hx21/icons/` are SVGs referenced directly via `<img>`/JS (sidebar, menu, login, theme toggle) and copied verbatim to `htdocs/luci-static/hx21/icons/`.
