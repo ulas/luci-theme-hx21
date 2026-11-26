@@ -1,0 +1,21 @@
+{#
+ luci-theme-hx21: footer template (Sekonic)
+ Copyright 2025 eamonxg <eamonxiong@gmail.com>
+ Licensed to the public under the Apache License 2.0.
+-#}
+    {% if (!blank_page): %}
+      </div>{# /maincontent #}
+    </div>{# /content-card #}
+    </div>{# /main-wrapper #}
+    </div>{# /app-body #}
+
+    <script>
+      window.Hx21Sidebar = null;
+      L.require('sidebar-hx21').then(function (m) {
+        window.Hx21Sidebar = m;
+      });
+      L.require('menu-hx21');
+    </script>
+    {% endif %}
+  </body>
+</html>
