@@ -22,16 +22,4 @@ export const DEFAULTS = {
     info: "oklch(0.685 0.075 228.9)", // teal #66A3BF
     overlay_base: "oklch(0 0 0)",
   },
-  dark: {
-    bg: "oklch(0.172 0.020 255)", // mavi tonlu koyu zemin
-    surface: "oklch(0.215 0.020 255)",
-    text: "oklch(0.920 0.010 255)",
-    brand: "oklch(0.620 0.120 252)", // #3368A0 koyu modda biraz açık
-    on_brand: "oklch(1 0 0)",
-    success: "oklch(0.637 0.175 147)",
-    warning: "oklch(0.80 0.12 80)",
-    danger: "oklch(0.63 0.16 25)",
-    info: "oklch(0.720 0.090 229)", // teal
-    overlay_base: "oklch(0 0 0)",
-  },
 };

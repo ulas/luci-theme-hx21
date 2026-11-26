@@ -14,7 +14,6 @@
 @import "./_tokens.css";
 @import "./_shared.css";
 
-@custom-variant dark (&:where([data-darkmode=true], [data-darkmode=true] *));
 
 @layer base {
   *,
@@ -209,17 +208,4 @@ html {
   }
 }
 
-/* ── Image panel (right) ── */
-
-.login-image-panel {
-  @apply relative hidden p-4 lg:block lg:flex-1;
-}
-
-/* Inner rounded image — matches sign-in.tsx absolute inset-4 rounded-3xl */
-.login-image-inner {
-  @apply absolute inset-4 rounded-3xl bg-cover bg-center;
-  background-image: var(
-    --login-bg-image,
-    linear-gradient(160deg, oklch(18% 0.12 255) 0%, oklch(10% 0.04 270) 100%)
-  );
-}
+/* Görsel paneli kaldırıldı (login'de resim istenmiyor). */

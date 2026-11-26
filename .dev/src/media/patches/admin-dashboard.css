@@ -16,13 +16,6 @@
   box-shadow: var(--shadow-sm);
 }
 
-.Dashboard
-  > .section-content
-  .title
-  img[src*=".svg"]:where([data-darkmode="true"], [data-darkmode="true"] *) {
-  filter: invert(1);
-}
-
 .Dashboard > .section-content .title h3 {
   padding-bottom: 0.75rem;
   color: var(--foreground);

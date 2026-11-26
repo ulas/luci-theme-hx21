@@ -451,16 +451,8 @@ return baseclass.extend({
       });
     });
 
-    // luci-base carries no mode msgids, so the labels borrow
-    // luci-app-aurora-config's already-translated "Light Mode"/"Dark Mode" —
-    // matching its msgids verbatim is what makes the palette follow the UI
-    // language wherever the config app is installed, and they fall back to
-    // English where it isn't.
-    this.palModes = [
-      { mode: "light", title: _("Light Mode"), iconFile: "sun" },
-      { mode: "dark", title: _("Dark Mode"), iconFile: "moon" },
-      { mode: "device", title: _("Automatic"), iconFile: "monitor" },
-    ];
+    // Yalnız light tema: palette tema-modu geçişi sunmaz.
+    this.palModes = [];
 
     const isMac = /Mac|iP(ad|hone|od)/.test(navigator.platform);
     trigger.setAttribute("aria-keyshortcuts", isMac ? "Meta+K" : "Control+K");
@@ -738,16 +730,8 @@ return baseclass.extend({
           rows.push(this._palPageRow(page, null)),
         );
       }
-      // role=presentation: a listbox owns options, and this heading is
-      // decoration — it just fences the theme commands off the page rows.
-      rows.push(
-        E("div", { class: "cmdk-group", role: "presentation" }, [_("Design")]),
-      );
-      this.palModes.forEach((cmd) =>
-        rows.push(this._palModeRow(cmd, themeNow, null)),
-      );
-      // Logout rides ">" only, last after the modes — a command, not a
-      // destination (mirrors luci-theme-aurora's palette).
+      // Yalnız light tema: "Design" tema-modu grubu kaldırıldı.
+      // Logout rides ">" only — a command, not a destination.
       if (cmdOnly) {
         const logout = this.palIndex.find((page) => page.isLogout);
         if (logout) rows.push(this._palPageRow(logout, null));
@@ -834,41 +818,8 @@ return baseclass.extend({
     return row;
   },
 
-  _palModeRow(cmd, themeNow, ranges) {
-    const active = themeNow === cmd.mode;
-    const row = E(
-      "button",
-      {
-        class: "cmdk-row cmdk-cmd",
-        type: "button",
-        role: "option",
-        "aria-selected": "false",
-        tabindex: "-1",
-        "data-mode": cmd.mode,
-      },
-      [
-        this._iconFile(cmd.iconFile, 15),
-        E("span", { class: "cmdk-title" }, this._palMark(cmd.title, ranges)),
-        active ? E("span", { class: "cmdk-check", "aria-hidden": "true" }) : "",
-      ],
-    );
-    row.addEventListener("click", () => {
-      window.Hx21Sidebar?.applyTheme?.(cmd.mode);
-      // Palette stays open: the ✓ moves and the skin flips live. The list
-      // is rebuilt, so re-select this command — the selection must not
-      // snap back to the first row after an Enter.
-      this._renderPalette();
-      // A mouse click focuses the button, which the rebuild above then
-      // discards, stranding focus on <body> outside the panel's tab cycle.
-      // Focus belongs in the field anyway — that is where Enter is read.
-      this.palInput.focus();
-      const again = this.palList.querySelector(
-        `.cmdk-row[data-mode="${cmd.mode}"]`,
-      );
-      if (again) this._palSelect(again);
-    });
-    return row;
-  },
+  // _palModeRow kaldırıldı (yalnız light tema — tema-modu satırı yok).
+
 
   /**
    * Subsequence scorer: every query char must appear in order; consecutive

@@ -18,7 +18,7 @@
     }
 
     &.cbi-tab > a {
-      @apply bg-background text-foreground dark:border-input dark:bg-input-a30 shadow-sm dark:border;
+      @apply bg-background text-foreground shadow-sm;
     }
   }
 }

@@ -23,10 +23,9 @@ function alphaTokens(resolved) {
   return out;
 }
 
+// Yalnız light tema: dark modu tamamen kaldırıldı.
 const light = resolveMode("light");
-const dark = resolveMode("dark");
 const lightA = alphaTokens(light);
-const darkA = alphaTokens(dark);
 
 const STRUCTURE = `
   --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
@@ -76,7 +75,7 @@ const HEADER = `/**
  * luci-theme-hx21: design tokens -- GENERATED, DO NOT EDIT.
  * Run \`pnpm gen:tokens\`. Source: tokens/defaults.js + tokens/spec.js
  * All color values are flat oklch() literals; no dynamic color functions.
- * Dark mode overrides must stay after light mode block.
+ * Light only — no dark mode block.
  */
 `;
 
@@ -85,8 +84,6 @@ const css =
   "\n" +
   block(":root", light, lightA) +
   STRUCTURE +
-  "}\n\n" +
-  block('[data-darkmode="true"]', dark, darkA) +
   "}\n\n" +
   THEME;
 

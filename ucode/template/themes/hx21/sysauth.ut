@@ -6,7 +6,6 @@
 
 {% const boardinfo = ubus.call('system', 'board') ?? {}; -%}
 {% include('header', { blank_page: true, prefetched_boardinfo: boardinfo }) %}
-<style>:root{--login-bg-image:url('{{ media }}/images/login-bg.jpeg')}</style>
 
 <main class="login-layout">
 
@@ -110,15 +109,10 @@
 		</div>
 
 		<footer class="login-footer">
-			<p>© <a href="https://github.com/eamonxg/luci-theme-hx21/graphs/contributors?all=1" target="_blank" rel="noreferrer">luci-theme-hx21</a> · Powered by <a href="{{ entityencode(version.disturl ? version.disturl : '#', true) }}" target="_blank" rel="noreferrer">{{ version.distname }}</a> &amp; <a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">{{ version.luciname }}</a> &amp; <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noreferrer">shadcn</a> &amp; <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noreferrer">Lucide</a></p>
+			<p>© <a href="https://github.com/ulas/luci-theme-hx21/graphs/contributors?all=1" target="_blank" rel="noreferrer">luci-theme-hx21</a> · Powered by <a href="{{ entityencode(version.disturl ? version.disturl : '#', true) }}" target="_blank" rel="noreferrer">{{ version.distname }}</a> &amp; <a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">{{ version.luciname }}</a> &amp; <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noreferrer">shadcn</a> &amp; <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noreferrer">Lucide</a></p>
 		</footer>
 	</section>
 
-	<!-- Image panel (right) -->
-	<section class="login-image-panel" aria-hidden="true">
-		<div class="login-image-inner animate-slide-right animate-delay-300"></div>
-
-	</section>
 
 </main>
 

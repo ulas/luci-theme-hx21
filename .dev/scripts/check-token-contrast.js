@@ -13,7 +13,7 @@ const checks = [
 ];
 const failures = [];
 
-for (const mode of ["light", "dark"]) {
+for (const mode of ["light"]) {
   const tokens = resolveMode(mode);
 
   for (const [foreground, background] of checks) {

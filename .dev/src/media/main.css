@@ -17,7 +17,6 @@
 @source not "../../tests/*.js";
 @source not "../../docs/*.md";
 
-@custom-variant dark (&:where([data-darkmode=true], [data-darkmode=true] *));
 
 @import "./_base.css";
 @import "./_layout.css";

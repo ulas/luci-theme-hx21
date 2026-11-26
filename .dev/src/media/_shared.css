@@ -11,25 +11,13 @@ html {
   @apply scheme-light;
 }
 
-html[data-darkmode="true"] {
-  @apply scheme-dark;
-}
-
 /* Lucide icons loaded via <img>: <img>-embedded SVGs render with black strokes
-   and ignore the parent's `color`, so flatten them to a single tone and invert
-   for dark mode (per-context opacity stays in each stylesheet). */
+   and ignore the parent's `color`, so flatten them to a single neutral tone. */
 .card-header img,
 .login-input-icon img,
 .login-pw-toggle img,
 img.hx21-icon {
   filter: brightness(0) saturate(100%);
-}
-
-html[data-darkmode="true"] .card-header img,
-html[data-darkmode="true"] .login-input-icon img,
-html[data-darkmode="true"] .login-pw-toggle img,
-html[data-darkmode="true"] img.hx21-icon {
-  filter: brightness(0) saturate(100%) invert(1);
 }
 
 /* Per-context opacity tuning for the flattened <img> icons above. These are
@@ -42,10 +30,6 @@ img.hx21-icon {
 
 #sidebar img.hx21-icon {
   opacity: 0.65;
-}
-
-html[data-darkmode="true"] #sidebar img.hx21-icon {
-  opacity: 0.7;
 }
 
 .card-header button:hover img,

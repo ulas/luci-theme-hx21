@@ -2,7 +2,7 @@
  * luci-theme-hx21: design tokens -- GENERATED, DO NOT EDIT.
  * Run `pnpm gen:tokens`. Source: tokens/defaults.js + tokens/spec.js
  * All color values are flat oklch() literals; no dynamic color functions.
- * Dark mode overrides must stay after light mode block.
+ * Light only — no dark mode block.
  */
 
 :root {
@@ -110,103 +110,6 @@
      helper output -- can reach it as var(--shadow-sm). */
   --shadow-sm:
     0 1px 3px 0 oklch(0% 0 0 / 0.1), 0 1px 2px -1px oklch(0% 0 0 / 0.1);
-}
-
-[data-darkmode="true"] {
-  --bg: oklch(0.172 0.020 255);
-  --surface: oklch(0.215 0.020 255);
-  --text: oklch(0.920 0.010 255);
-  --brand: oklch(0.620 0.120 252);
-  --on-brand: oklch(1 0 0);
-  --success: oklch(0.637 0.175 147);
-  --warning: oklch(0.80 0.12 80);
-  --danger: oklch(0.63 0.16 25);
-  --info: oklch(0.720 0.090 229);
-  --overlay-base: oklch(0 0 0);
-  --background: oklch(0.172 0.020 255);
-  --foreground: oklch(0.920 0.010 255);
-  --primary: oklch(0.620 0.120 252);
-  --primary-foreground: oklch(1 0 0);
-  --panel-bg: oklch(0.215 0.020 255);
-  --destructive: oklch(0.63 0.16 25);
-  --ring: oklch(0.620 0.120 252);
-  --border: oklch(27.67% 0.0186 255);
-  --input: oklch(27.67% 0.0186 255);
-  --sidebar-bg: oklch(0.172 0.020 255);
-  --sidebar-foreground: oklch(0.920 0.010 255);
-  --sidebar-accent-fg: oklch(0.920 0.010 255);
-  --sidebar-accent: oklch(24% 0.02 255);
-  --sidebar-hover-bg: oklch(24% 0.02 255);
-  --login-path-stroke: oklch(0.620 0.120 252);
-  --progress-bar-end: oklch(0.620 0.120 252);
-  --destructive-fg: oklch(100% 0 0);
-  --success-fg: oklch(100% 0 0);
-  --info-fg: oklch(100% 0 0);
-  --warning-fg: oklch(20% 0.05 75);
-  --terminal-foreground: oklch(85% 0.08 155);
-  --terminal-hover: oklch(85% 0.08 155 / 0.06);
-  --muted-foreground: oklch(59.84% 0.0143 255);
-  --secondary-foreground: oklch(80.78% 0.0115 255);
-  --sidebar-muted: oklch(59.84% 0.0143 255);
-  --focus-ring: oklch(62% 0.12 252 / 0.5);
-  --muted: oklch(20.2% 0.02 255);
-  --secondary: oklch(23.5% 0.02 255);
-  --label-surface: oklch(20.5% 0.02 255);
-  --panel-border: oklch(92% 0.01 255 / 0.08);
-  --primary-hover: oklch(68% 0.12 252);
-  --sidebar-active-bg: oklch(62% 0.12 252 / 0.14);
-  --sidebar-active-fg: oklch(84% 0.12 252);
-  --sidebar-border: oklch(92% 0.01 255 / 0.08);
-  --terminal-bg: oklch(12% 0.02 264);
-  --warning-soft-fg: oklch(86% 0.1 85);
-  --progress-bar-start: oklch(45.8% 0.08 252.3);
-  --login-left-bg: oklch(14.7% 0.02 255);
-  --primary-a5: oklch(62% 0.12 252 / 0.05);
-  --primary-a10: oklch(62% 0.12 252 / 0.1);
-  --primary-a15: oklch(62% 0.12 252 / 0.15);
-  --primary-a20: oklch(62% 0.12 252 / 0.2);
-  --primary-a25: oklch(62% 0.12 252 / 0.25);
-  --primary-a60: oklch(62% 0.12 252 / 0.6);
-  --primary-a70: oklch(62% 0.12 252 / 0.7);
-  --primary-a90: oklch(62% 0.12 252 / 0.9);
-  --destructive-a8: oklch(63% 0.16 25 / 0.08);
-  --destructive-a10: oklch(63% 0.16 25 / 0.1);
-  --destructive-a20: oklch(63% 0.16 25 / 0.2);
-  --destructive-a30: oklch(63% 0.16 25 / 0.3);
-  --destructive-a40: oklch(63% 0.16 25 / 0.4);
-  --destructive-a50: oklch(63% 0.16 25 / 0.5);
-  --destructive-a60: oklch(63% 0.16 25 / 0.6);
-  --destructive-a70: oklch(63% 0.16 25 / 0.7);
-  --destructive-a80: oklch(63% 0.16 25 / 0.8);
-  --destructive-a90: oklch(63% 0.16 25 / 0.9);
-  --foreground-a5: oklch(92% 0.01 255 / 0.05);
-  --foreground-a30: oklch(92% 0.01 255 / 0.3);
-  --secondary-a80: oklch(23.5% 0.02 255 / 0.8);
-  --muted-a30: oklch(20.2% 0.02 255 / 0.3);
-  --muted-a80: oklch(20.2% 0.02 255 / 0.8);
-  --muted-foreground-a70: oklch(59.84% 0.0143 255 / 0.7);
-  --success-a10: oklch(63.7% 0.175 147 / 0.1);
-  --success-a15: oklch(63.7% 0.175 147 / 0.15);
-  --success-a30: oklch(63.7% 0.175 147 / 0.3);
-  --success-a40: oklch(63.7% 0.175 147 / 0.4);
-  --success-a80: oklch(63.7% 0.175 147 / 0.8);
-  --warning-a10: oklch(80% 0.12 80 / 0.1);
-  --warning-a15: oklch(80% 0.12 80 / 0.15);
-  --warning-a30: oklch(80% 0.12 80 / 0.3);
-  --warning-a40: oklch(80% 0.12 80 / 0.4);
-  --info-a10: oklch(72% 0.09 229 / 0.1);
-  --info-a15: oklch(72% 0.09 229 / 0.15);
-  --info-a30: oklch(72% 0.09 229 / 0.3);
-  --info-a40: oklch(72% 0.09 229 / 0.4);
-  --info-a80: oklch(72% 0.09 229 / 0.8);
-  --border-a60: oklch(27.67% 0.0186 255 / 0.6);
-  --border-a80: oklch(27.67% 0.0186 255 / 0.8);
-  --input-a30: oklch(27.67% 0.0186 255 / 0.3);
-  --label-surface-a50: oklch(20.5% 0.02 255 / 0.5);
-  --overlay-base-a50: oklch(0% 0 0 / 0.5);
-  --overlay-base-a60: oklch(0% 0 0 / 0.6);
-  --background-a60: oklch(17.2% 0.02 255 / 0.6);
-  --ring-a50: oklch(62% 0.12 252 / 0.5);
 }
 
 @theme inline {

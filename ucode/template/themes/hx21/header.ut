@@ -41,7 +41,7 @@
 -%}
 
 <!DOCTYPE html>
-<html lang="{{ dispatcher.lang }}" data-hx21-media="{{ media }}" data-darkmode="false">
+<html lang="{{ dispatcher.lang }}" data-hx21-media="{{ media }}">
 	<head>
 		<meta charset="utf-8">
 		<meta name="theme-color" content="#f2efe7">
