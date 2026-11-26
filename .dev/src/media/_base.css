@@ -42,7 +42,7 @@
 html {
   @apply bg-background text-foreground font-sans text-sm;
   /* Kök ölçek: tüm rem tabanlı metni ~%9 büyütür (fontlar biraz küçüktü). */
-  font-size: 109%;
+  font-size: 104%;
 
   body {
     /* flex-wrap: third parties append stray children to <body> (OpenClash
