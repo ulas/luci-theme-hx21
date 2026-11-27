@@ -7,6 +7,17 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-4
+
+### Düzeltildi
+- **Türetilmiş renklerin boyanma mekanizması düzeltildi.** 1.0.0-3'teki fonksiyon
+  yaması (derive_color / Zone.getColor) görünüm render'ıyla yarışıp bazen hiç
+  uygulanmıyordu. Artık `initPaletteRecolor()`, arayüz kartı başlıklarını ve kanal
+  analizi SVG alanlarını **render sonrası DOM üzerinde** palete çevirir; her ayrı
+  kaynak renk karşılaşma sırasına göre ayrı bir palet tonu alır (alan dolgusu ile
+  çizgisi aynı tonu paylaşır), yeniden çizilen yüzeyler `MutationObserver` ile
+  tekrar boyanır. Zamanlama yarışı yok.
+
 ## 1.0.0-3
 
 ### Değişti

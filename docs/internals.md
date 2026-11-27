@@ -78,7 +78,7 @@ güncellemelerine dayanır; `fill-opacity` korunur; lejant alt-çizgileri de
 |-------|-----------|
 | `ucode/template/themes/hx21/header.ut` | Üst bar + iki seviyeli gövde; dark pre-paint, sidebar cache replay ve tema düğmesi kaldırıldı; `data-darkmode="false"`. Marka bağlantısı LuCI'ye (`admin/status/overview`). |
 | `ucode/template/themes/hx21/footer.ut` | `#app-body` kapanışı; no-reload router (`router-hx21`) yüklenmez (klasik tam sayfa gezinme). |
-| `.dev/src/resource/menu-hx21.js` | `renderTopMenu` + `renderSidebarNav` yalnız aktif bölümün alt-menüsünü basar; önbellek no-op. `patchPaletteColors()` türetilmiş renkleri (zone kartları, kanal analizi, seriler) palete eşler. |
+| `.dev/src/resource/menu-hx21.js` | `renderTopMenu` + `renderSidebarNav` yalnız aktif bölümün alt-menüsünü basar; önbellek no-op. `initPaletteRecolor()` türetilmiş renkleri (zone kartları, kanal analizi, seriler) render sonrası DOM'da palete boyar (MutationObserver ile tekrar). |
 | `.dev/src/resource/sidebar-hx21.js` | Sadeleşti: dark toggle / masaüstü daraltma yok; yalnız (gerekirse) mobil çekmece. |
 | `.dev/src/media/_topbar.css` | Üst bar + yatay menü + sol alt-menü yerleşimi; menü yazı boyutları. |
 | `.dev/src/media/_shared.css` | Gerçek-zamanlı grafiklerin palete eşlenmesi. |
