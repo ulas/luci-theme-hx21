@@ -1,21 +1,44 @@
+<div align="center">
+
 # luci-theme-hx21
 
-Brovi H173-386 tarzı **iki seviyeli** OpenWrt LuCI teması: üstte yatay bölüm
-menüsü + solda seçili bölümün alt-menüsü. Sekonic paleti (#6D9886 / #D9CAB3 /
-krem) + **Montserrat** + **Lucide** ikonlar. **Yalnız light tema.**
+**Brovi H173-386 tarzı iki seviyeli OpenWrt LuCI teması**
 
-> [eamonxg/luci-theme-shadcn](https://github.com/eamonxg/luci-theme-shadcn)
-> (Apache-2.0) temel alınarak yeniden markalandı ve yerleşimi değiştirildi.
-> Ayrıntılar: [`SEKONIC.md`](SEKONIC.md).
+Üstte yatay bölüm menüsü · solda alt-menü · Sekonic paleti · Montserrat · Lucide
+
+![OpenWrt](https://img.shields.io/badge/OpenWrt-23.05%2B-00B5E2)
+![Lisans](https://img.shields.io/badge/license-Apache--2.0-blue)
+![Tema](https://img.shields.io/badge/mod-light%20only-F6F6F6)
+![Sürüm](https://img.shields.io/badge/version-1.0.0--2-6D9886)
+
+</div>
+
+---
+
+## İçindekiler
+
+- [Özellikler](#özellikler)
+- [Önizleme](#önizleme)
+- [Hızlı kurulum](#hızlı-kurulum)
+- [Dokümantasyon](#dokümantasyon)
+- [Uyumluluk](#uyumluluk)
+- [Lisans](#lisans)
+
+---
 
 ## Özellikler
 
 - **İki seviyeli gezinme** (Brovi düzeni): üstte yatay bölümler, solda alt sayfalar.
 - **⌘K komut paleti** ile hızlı sayfa arama.
-- Sekonic mavi/krem paleti, Montserrat, Lucide ikonlar.
-- Yalnız light; dark mod yok.
-- Saf LuCI teması — **hiçbir modem/5G (h173) çağrısı yoktur.**
+- **Sekonic paleti** (adaçayı `#6D9886` / bej `#D9CAB3` / kırık beyaz `#F6F6F6`),
+  **Montserrat** font, **Lucide** ikonlar.
+- **Yalnız light** tema; dark mod yok.
+- **Saf LuCI teması** — hiçbir modem/5G (h173) çağrısı yoktur.
+- **Palet uyumlu gerçek-zamanlı grafikler**: Status → Realtime Graphs, LuCI'nin
+  varsayılan kırmızı/turuncu/mavi/yeşil renkleri yerine adaçayı tonlarında çizilir.
 - Masaüstü + mobil (iki seviye de yatay kaydırılır).
+
+---
 
 ## Önizleme
 
@@ -23,59 +46,49 @@ krem) + **Montserrat** + **Lucide** ikonlar. **Yalnız light tema.**
 ![Mobil](docs/brovi-mobile.png)
 ![Giriş](docs/hx21-login.png)
 
-## Kurulum
+---
 
-### GitHub'dan (derleme yok — en kolay)
+## Hızlı kurulum
 
-Router'a SSH ile bağlanın:
+Router'a SSH ile bağlanıp:
 
 ```sh
 wget -qO- https://raw.githubusercontent.com/ulas/luci-theme-hx21/main/install.sh \
   | REPO=ulas/luci-theme-hx21 sh
 ```
 
-veya repoyu klonlayıp router'da:
+Ardından **System → Design → HX21** ve tarayıcıda **Ctrl+F5**.
 
-```sh
-REPO=ulas/luci-theme-hx21 sh install.sh
-```
+Diğer yöntemler (OpenWrt paketi, elle kopyalama) için
+[Kurulum](docs/installation.md) sayfasına bakın.
 
-Betik tema dosyalarını indirir, `/www/luci-static/hx21`, `/www/luci-static/resources`
-ve `/usr/share/ucode/luci/template/themes/hx21` altına kopyalar, temayı etkinleştirir.
-Başka temaya geçmek: **LuCI → System → Design**.
+---
 
-### OpenWrt paketi olarak (.apk / .ipk)
+## Dokümantasyon
 
-Cihazınızın sürümüne uygun OpenWrt SDK ile:
+Tüm dokümantasyon [`docs/`](docs/index.md) altında, indeksli ve gezinilebilir:
 
-```sh
-cp -r luci-theme-hx21 $SDK/package/luci-theme-hx21
-cd $SDK
-./scripts/feeds update -a && ./scripts/feeds install -a
-make package/luci-theme-hx21/compile V=s
-# çıktı: bin/packages/<arch>/luci/luci-theme-hx21_*.apk (veya .ipk)
-# cihazda: apk add --allow-untrusted .../luci-theme-hx21_*.apk
-```
+| Bölüm | İçerik |
+|-------|--------|
+| [Dokümantasyon merkezi](docs/index.md) | Genel bakış ve indeks |
+| [Kurulum](docs/installation.md) | GitHub betiği · OpenWrt paketi · elle kopyalama |
+| [Yapılandırma ve Özelleştirme](docs/customization.md) | Palet · font · yerleşim · grafik renkleri |
+| [Geliştirme](docs/development.md) | Kaynaktan derleme · proje yapısı · testler |
+| [Mimari ve Değişiklikler](docs/internals.md) | İki seviyeli kabuk · temel temadan farklar |
+| [Sürüm Geçmişi](docs/changelog.md) | Sürümler ve değişiklikler |
 
-## Kaynaktan derleme (renk/yerleşim değiştirmek için)
-
-```sh
-cd .dev
-pnpm install            # Node >= 22.12
-pnpm build              # → htdocs/luci-static/hx21/
-pnpm test
-```
-
-- Palet: `.dev/tokens/defaults.js`
-- Yerleşim/CSS: `.dev/src/media/_topbar.css`
-- Menü motoru: `.dev/src/resource/menu-hx21.js`
+---
 
 ## Uyumluluk
 
 - OpenWrt **23.05+** (ucode şablonları + LuCI JS API'leri).
 - Modern tarayıcılar (TailwindCSS v4): Chrome/Edge 111+, Safari 16.4+, Firefox 128+.
 
+---
+
 ## Lisans
 
-Apache-2.0. Temel alınan çalışma: luci-theme-shadcn, © eamonxg. Bu sürümdeki
-değişiklikler `SEKONIC.md`'de listelidir.
+Apache-2.0. Temel alınan çalışma:
+[eamonxg/luci-theme-shadcn](https://github.com/eamonxg/luci-theme-shadcn), © eamonxg.
+Bu sürümdeki değişiklikler [`SEKONIC.md`](SEKONIC.md) ve
+[Mimari](docs/internals.md) sayfasında listelidir.

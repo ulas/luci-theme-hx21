@@ -21,6 +21,13 @@ uyarlanmış hâli. shadcn'in bileşen kalitesi + **Lucide ikonlar** korunur.
   krem zemin `#F6F6F6`, koyu mürekkep metin. Gerisi `spec.js` ile türüyor.
 - **Font**: Inter → **Montserrat** (`@fontsource-variable/montserrat`).
 - **Yalnız light tema**: dark mod ve geçiş düğmesi kaldırıldı (`data-darkmode="false"` sabit).
+- **Gerçek-zamanlı grafikler palete çekildi** (`.dev/src/media/_shared.css`):
+  LuCI'nin `svg/{load,bandwidth,wireless,connections}.svg` kaynaklarındaki
+  satır-içi kırmızı/turuncu/mavi/yeşil seriler `<polyline>` kimlikleriyle
+  (`load01/05/15`, `rx/tx`, `rssi/noise`, `tcp/udp/other`) eşlenip `!important`
+  ile palete çevrilir: adaçayı `#6D9886` (birincil), tan `#B39C76` (ikincil),
+  koyu adaçayı `#5C8674` (üçüncül). Lejant alt-çizgileri de aynı palete alınır.
+  LuCI kaynakları değiştirilmez; yarı-saydam dolgu korunur, güncellemelere dayanır.
 
 ## Saf LuCI teması — modem yok
 
