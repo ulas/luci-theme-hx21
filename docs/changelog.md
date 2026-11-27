@@ -7,6 +7,21 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-8
+
+### Düzeltildi
+- **Kapsamlı renk denetimi — palet dışı renk bırakılmadı.**
+  - **Port durum çubukları** (Status → Overview) artık palet tonlarında. Çubuklar
+    LuCI'nin `--zone-color-rgb` özel değişkenini kullanıyor ve tema onu `!important`
+    ile boyadığından, `initPaletteRecolor()` artık değişkenin değerini palet tonunun
+    RGB üçlüsüne çeviriyor (interface kartları da bu yolu kullanıyorsa kapsanır).
+  - **Aktif bağlantı başlığı** (ör. IPv4 Upstream): adaçayı + ink metin WCAG AA'yı
+    geçmiyordu (~3.9:1). Koyu adaçayı zemin + kırık beyaz metinle belirginleşti
+    (~4.8:1), yeşil kimlik korundu.
+  - Konsol şiddet tonu "warn" palet bej hue'suna (78.6) çekildi (amber değil);
+    `warning` tokenları da palet hue'suna hizalandı. Denetim: tema CSS/tokenları
+    palet-saf (yabancı hue yok).
+
 ## 1.0.0-7
 
 ### Değişti

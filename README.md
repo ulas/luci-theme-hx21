@@ -9,7 +9,7 @@
 ![OpenWrt](https://img.shields.io/badge/OpenWrt-23.05%2B-00B5E2)
 ![Lisans](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Tema](https://img.shields.io/badge/mod-light%20only-F6F6F6)
-![Sürüm](https://img.shields.io/badge/version-1.0.0--7-6D9886)
+![Sürüm](https://img.shields.io/badge/version-1.0.0--8-6D9886)
 
 </div>
 
