@@ -33,7 +33,7 @@ ikonlar, yalnız light tema.
 | Gerçek-zamanlı grafikler | Palete çekildi (kırmızı/turuncu/mavi/yeşil yerine adaçayı tonları) |
 | Uyumluluk | OpenWrt 23.05+, modern tarayıcılar |
 | Lisans | Apache-2.0 |
-| Sürüm | 1.0.0-2 |
+| Sürüm | 1.0.0-3 |
 
 ---
 

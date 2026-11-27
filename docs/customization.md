@@ -90,6 +90,31 @@ değiştirip yeniden derleyin.
 
 ---
 
+## Türetilmiş renkler (arayüz kartları, kanal analizi, seriler)
+
+LuCI bazı renkleri bir ada göre **türetir**: Network → Interfaces kart başlıkları
+(firewall zone rengi), Status → Channel Analysis'teki SSID alanları ve bazı
+istatistik serileri. Varsayılan algoritma tam renk spektrumundan rastgele tonlar
+seçer (lan yeşil, wan kırmızı, SSID'ler mor/yeşil/kırmızı…).
+
+Tema, her sayfada yüklenen `menu-hx21.js` içinde paylaşılan renk türeticisini
+(`tools.prng.derive_color`) ve firewall `Zone.getColor` metodunu, **palet ton
+aralığıyla sınırlı deterministik bir eşlemeyle** değiştirir. Aynı ad her zaman
+aynı tonu alır; böylece grafikler kararlı kalır, kartlar/alanlar ise şu sekiz
+tondan birini kullanır:
+
+```
+#6D9886  #5C8674  #B39C76  #8FB3A4  #A6885F  #4A6B5D  #C7B495  #7FA592
+```
+
+Tonları veya sayılarını değiştirmek için `menu-hx21.js` içindeki
+`patchPaletteColors()` metodundaki `PALETTE` dizisini düzenleyin.
+
+> Sistem Günlüğü kutusu zaten tek renkli koyu bir terminaldir; palet dışı renk
+> içermediği için olduğu gibi bırakılmıştır.
+
+---
+
 ## Dosya haritası
 
 | Ne | Dosya |
@@ -97,6 +122,7 @@ değiştirip yeniden derleyin.
 | Palet (çekirdek renkler) | `.dev/tokens/defaults.js` |
 | Yerleşim / üst-sol menü CSS | `.dev/src/media/_topbar.css` |
 | Menü motoru (JS) | `.dev/src/resource/menu-hx21.js` |
+| Türetilmiş renkler (kart/kanal/seri) | `.dev/src/resource/menu-hx21.js` → `patchPaletteColors()` |
 | Gerçek-zamanlı grafik renkleri | `.dev/src/media/_shared.css` |
 | Font gömme | `.dev/src/media/inter.css` |
 | Token üretimi | `.dev/scripts/gen-tokens.js` |

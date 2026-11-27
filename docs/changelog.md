@@ -7,6 +7,17 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-3
+
+### Değişti
+- **Türetilmiş renkler palete çekildi.** Network → Interfaces kart başlıkları
+  (lan yeşil / wan kırmızı firewall zone renkleri), Status → Channel Analysis
+  SSID alanları ve ada göre türeyen istatistik serileri artık Sekonic palet ton
+  aralığından deterministik bir eşleme kullanır. `menu-hx21.js` içindeki
+  `patchPaletteColors()`, paylaşılan `tools.prng.derive_color` ve firewall
+  `Zone.getColor` metodunu değiştirir (lan/wan sabit renkleri dâhil). Sistem
+  Günlüğü kutusu tek renkli koyu terminal olduğundan değiştirilmedi.
+
 ## 1.0.0-2
 
 ### Değişti
