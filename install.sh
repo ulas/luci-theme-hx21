@@ -35,17 +35,30 @@ fetch() { # $1 url  $2 out
   fi
 }
 
-# Dalı dene: önce verilen, sonra master
 SRC=""
-for br in "$BRANCH" master; do
-  URL="https://codeload.github.com/$REPO/tar.gz/refs/heads/$br"
-  echo "==> İndiriliyor: $URL"
-  if fetch "$URL" "$TMP/src.tgz" && tar xzf "$TMP/src.tgz" -C "$TMP" 2>/dev/null; then
-    SRC="$(find "$TMP" -maxdepth 1 -type d ! -path "$TMP" | head -1)"
-    [ -n "$SRC" ] && [ -d "$SRC/htdocs/luci-static/$NAME" ] && { BRANCH="$br"; break; }
-    SRC=""
-  fi
-done
+
+# Yerel mod: betik, çıkarılmış bir arşivin içinden çalıştırıldıysa (tema
+# dosyaları betiğin yanındaysa) indirme yapma, yanındaki dosyaları kullan.
+# `wget ... | sh` ile çalıştırıldığında $0 betik yolu olmaz, bu kontrol
+# sessizce başarısız olur ve aşağıdaki indirme devreye girer.
+SELF_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
+if [ -n "$SELF_DIR" ] && [ -d "$SELF_DIR/htdocs/luci-static/$NAME" ]; then
+  SRC="$SELF_DIR"
+  echo "==> Yerel kaynak kullanılıyor (indirme yok): $SRC"
+fi
+
+# Yerel kaynak yoksa GitHub'dan indir. Dalı dene: önce verilen, sonra master.
+if [ -z "$SRC" ]; then
+  for br in "$BRANCH" master; do
+    URL="https://codeload.github.com/$REPO/tar.gz/refs/heads/$br"
+    echo "==> İndiriliyor: $URL"
+    if fetch "$URL" "$TMP/src.tgz" && tar xzf "$TMP/src.tgz" -C "$TMP" 2>/dev/null; then
+      SRC="$(find "$TMP" -maxdepth 1 -type d ! -path "$TMP" | head -1)"
+      [ -n "$SRC" ] && [ -d "$SRC/htdocs/luci-static/$NAME" ] && { BRANCH="$br"; break; }
+      SRC=""
+    fi
+  done
+fi
 
 if [ -z "$SRC" ]; then
   echo "HATA: Arşivde htdocs/luci-static/$NAME bulunamadı."

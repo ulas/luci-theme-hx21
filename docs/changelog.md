@@ -7,6 +7,16 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-5
+
+### Düzeltildi
+- **Kurulum betiği yerel arşivi yok sayıyordu.** `install.sh` her çalıştırmada
+  dosyaları GitHub deposundan indiriyordu; bu yüzden gönderilen arşivdeki
+  güncellemeler (gerçek-zamanlı grafik CSS'i, renk boyama JS'i) cihaza hiç
+  ulaşmıyordu. Artık betik, çıkarılmış arşivin içinden çalıştırıldığında
+  yanındaki dosyaları kullanır (indirme yok). Arayüz kartı başlıkları da
+  `!important` ile yazılır.
+
 ## 1.0.0-4
 
 ### Düzeltildi

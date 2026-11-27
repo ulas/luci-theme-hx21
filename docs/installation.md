@@ -35,10 +35,19 @@ wget -qO- https://raw.githubusercontent.com/ulas/luci-theme-hx21/main/install.sh
   | REPO=ulas/luci-theme-hx21 sh
 ```
 
-veya depoyu klonlayıp router'da:
+> **Önemli:** Bu biçim dosyaları **GitHub deposundan** indirir. Elinizdeki
+> arşivi (tarball) kurmak istiyorsanız aşağıdaki yerel moda bakın — aksi hâlde
+> betik yereldeki dosyaları değil, depodaki sürümü kurar.
+
+### Yerel arşivden kurulum (tarball)
+
+Arşivi router'a kopyalayıp **içine girerek** betiği çalıştırın; betik yanındaki
+dosyaları görünce indirme yapmaz:
 
 ```sh
-REPO=ulas/luci-theme-hx21 sh install.sh
+tar -xzf luci-theme-hx21.tar.gz -C /tmp/hx21 && cd /tmp/hx21
+sh install.sh
+# çıktıda "Yerel kaynak kullanılıyor (indirme yok)" görmelisiniz
 ```
 
 Betik tema dosyalarını indirir, şu konumlara kopyalar ve temayı etkinleştirir:
