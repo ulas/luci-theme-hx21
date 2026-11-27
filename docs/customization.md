@@ -125,6 +125,21 @@ hafif bant).
 
 ---
 
+## Renkli zeminli metinler (butonlar, başlıklar)
+
+Parlak adaçayı `#6D9886` metin taşıyacak kadar koyu değildir (siyah ~3.9:1,
+beyaz ~3.1:1 — ikisi de WCAG AA altı). Bu yüzden **dolu renkli her yüzey** (dolu
+butonlar, login butonu, okunmamış rozeti, aktif bağlantı başlığı) tek bir
+`primary_strong` (koyu adaçayı) token'ını kırık beyaz metinle kullanır (AA
+~4.8:1). Parlak `#6D9886` yalnız aksan/kenar/halka için kalır.
+
+**Tek kontrol noktası:** `.dev/tokens/defaults.js`'teki palet + `.dev/tokens/spec.js`'teki
+`primary_strong`. Tüm renkli butonlar/başlıklar bunu `bg-primary-strong text-background`
+ile kullanır (`_button.css`, `_card.css`, `login.css`, `_layout.css`). Tonu
+değiştirmek için yalnız `primary_strong` değerini düzenleyip yeniden derleyin.
+
+---
+
 ## Dosya haritası
 
 | Ne | Dosya |

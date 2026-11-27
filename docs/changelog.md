@@ -7,6 +7,27 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-10
+
+### Değişti
+- **Bütünlük: tüm adaçayı metinler okunur koyu tona alındı.** Kalan parlak
+  `#6D9886` metin aksanları (bağlantılar, satır-içi kod, modal vurgu, komut
+  paleti öğeleri) `primary_strong` (koyu adaçayı) ile değiştirildi — açık zeminde
+  AA uyumlu ve tüm arayüzle tutarlı. Parlak `#6D9886` artık yalnız dolu/aksan,
+  kenar ve odak halkası için.
+
+## 1.0.0-9
+
+### Değişti
+- **Renkli zeminli metinler tek merkezden tutarlı hale getirildi.** Yeni
+  `primary_strong` (koyu adaçayı) token'ı eklendi; parlak #6D9886 metin
+  taşıyamayacak kadar açık olduğundan (ink ~3.9:1, beyaz ~3.1:1 — AA altı), tüm
+  dolu adaçayı yüzeyler bu koyu tonu + kırık beyaz metin kullanır (AA ~4.8:1):
+  birincil/eylem butonları (Sync, Edit, Apply, Reload, Add), login butonu, okunmamış
+  rozeti ve aktif bağlantı başlığı (IPv4 Upstream). Yumuşak butonlar (Save/Add) ve
+  dropdown seçili öğe de parlak yerine koyu adaçayı metne alındı. Parlak #6D9886
+  aksan/kenar/halka için korunur. Tek kontrol noktası: `spec.js` → `primary_strong`.
+
 ## 1.0.0-8
 
 ### Düzeltildi
