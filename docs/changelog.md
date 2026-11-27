@@ -7,6 +7,20 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-7
+
+### Değişti
+- Günlük konsolu zemini **kırık beyaz (`#F6F6F6`)** yapıldı (bej yerine); ink
+  metin ve okunur şiddet tonları korunur.
+
+## 1.0.0-6
+
+### Değişti
+- **Günlük konsolu palete çekildi.** Status → System Log artık bej zemin
+  (`#D9CAB3`) üzerinde ink metinle gösterilir (koyu terminal yerine). Şiddet
+  vurguları bej üzerinde okunur palet tonlarına alındı (notice/info koyu adaçayı,
+  warn koyu amber/tan, err ink). `terminal` tokenları + `_syslog.css`.
+
 ## 1.0.0-5
 
 ### Düzeltildi

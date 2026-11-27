@@ -114,8 +114,14 @@ yoktur ve LuCI güncellemelerine dayanır. Tonları/sayısını değiştirmek i�
 `menu-hx21.js` içindeki `initPaletteRecolor()` metodundaki `PALETTE` dizisini
 düzenleyin.
 
-> Sistem Günlüğü kutusu zaten tek renkli koyu bir terminaldir; palet dışı renk
-> içermediği için olduğu gibi bırakılmıştır.
+### Günlük konsolu
+
+Status → System Log konsolu palet yüzeyine çevrildi: **kırık beyaz zemin
+(`#F6F6F6`) + ink metin**. Renkler `terminal` tokenlarından gelir (`.dev/tokens/spec.js`:
+`terminal_bg`, `terminal_foreground`, `terminal_hover`). Şiddet vurguları bej
+üzerinde okunur kalsın diye `.dev/src/media/components/_syslog.css` içinde koyu
+palet tonlarına alınır (notice/info koyu adaçayı, warn koyu amber/tan, err ink +
+hafif bant).
 
 ---
 
