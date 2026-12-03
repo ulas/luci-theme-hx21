@@ -7,6 +7,23 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-16
+
+### Düzeltildi
+- **Realtime grafikleri boş "Veri toplanıyor" kalıyordu.** rpc `expect` anahtarı
+  yanlıştı (`{ '': [] }` → `{ result: [] }`); artık `luci.getRealtimeStats` verisi
+  doğru okunuyor ve çizgiler doluyor.
+- **Yenilemede eski grafik tipi kısa süre görünmesi (FOUC) giderildi.** Yerel LuCI
+  grafik SVG'si (border'lı kutu içinde) CSS ile erkenden gizleniyor; hx21 çizgi
+  grafiği `.hx21-chart` sarmalında görünür kalır. Grafik kutusunun siyah kenarı
+  palete yumuşatıldı.
+
+### Eklendi
+- **Kanal analizi de çizgi grafiğe çevrildi.** Dolu-alan spektrumu yerine her ağ
+  dolgusuz bir envelope ÇİZGİSİ olarak çizilir (x = kanal, y = dBm, ayrık tema
+  renkleri, SSID etiketleri). Veri sayfadaki tarama tablosundan okunur; tablo
+  güncellendikçe yeniden çizilir.
+
 ## 1.0.0-15
 
 ### Değişti
