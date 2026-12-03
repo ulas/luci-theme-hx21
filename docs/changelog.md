@@ -7,6 +7,16 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-17
+
+### Düzeltildi
+- **Grafik yazı tipi**: SVG metinleri (eksen/etiket) artık tema fontunu (Montserrat)
+  devralır (`font-family:inherit`) — varsayılan serif yerine.
+- **Wireless -255 dBm hatası**: ham değer 0 iken sinyal -255 görünüyordu; native gibi
+  kıstlandı (`(ham - min(ham,155)) - 100`), ham 0 → -100 dBm.
+- **Connections boş "Veri toplanıyor"**: `conntrack` çağrısına `device:null` geçmesi
+  kaldırıldı (native tek argüman kullanır); veri artık geliyor.
+
 ## 1.0.0-16
 
 ### Düzeltildi
