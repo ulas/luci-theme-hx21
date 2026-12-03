@@ -118,13 +118,8 @@ Kurulumdan sonra tarayıcı önbelleğini temizleyin (**Ctrl+F5**).
 ## Kaldırma
 
 Başka bir temaya geçmek için **System → Design**'dan farklı bir tema seçmeniz
-yeterlidir. Dosyaları tamamen silmek için:
-
-```sh
-rm -rf /www/luci-static/hx21 /usr/share/ucode/luci/template/themes/hx21
-uci set luci.main.mediaurlbase=/luci-static/bootstrap
-uci commit luci
-```
+yeterlidir. Tam kaldırma, tek işlevleri kapatma ve kurulum ayak izi için
+ayrıntılı rehber: [Yönetim ve Kaldırma](management.md).
 
 ---
 

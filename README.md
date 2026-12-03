@@ -9,7 +9,7 @@
 ![OpenWrt](https://img.shields.io/badge/OpenWrt-23.05%2B-00B5E2)
 ![Lisans](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Tema](https://img.shields.io/badge/mod-light%20only-F6F6F6)
-![Sürüm](https://img.shields.io/badge/version-1.0.0--13-6D9886)
+![Sürüm](https://img.shields.io/badge/version-1.0.0--14-6D9886)
 
 </div>
 
@@ -74,6 +74,7 @@ Tüm dokümantasyon [`docs/`](docs/index.md) altında, indeksli ve gezinilebilir
 | [Kurulum](docs/installation.md) | GitHub betiği · OpenWrt paketi · elle kopyalama |
 | [Yapılandırma ve Özelleştirme](docs/customization.md) | Palet · font · yerleşim · grafik renkleri |
 | [Geliştirme](docs/development.md) | Kaynaktan derleme · proje yapısı · testler |
+| [Yönetim ve Kaldırma](docs/management.md) | Tema değiştirme · işlev kapatma · tam kaldırma · ayak izi |
 | [Mimari ve Değişiklikler](docs/internals.md) | İki seviyeli kabuk · temel temadan farklar |
 | [Sürüm Geçmişi](docs/changelog.md) | Sürümler ve değişiklikler |
 

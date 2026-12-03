@@ -15,8 +15,9 @@ ikonlar, yalnız light tema.
 | 1 | [Kurulum](installation.md) | GitHub betiği, OpenWrt paketi (.apk/.ipk), elle kopyalama |
 | 2 | [Yapılandırma ve Özelleştirme](customization.md) | Palet, font, yerleşim, gerçek-zamanlı grafik renkleri |
 | 3 | [Geliştirme](development.md) | Kaynaktan derleme, proje yapısı, testler |
-| 4 | [Mimari ve Değişiklikler](internals.md) | İki seviyeli kabuk, temel temadan dosya bazında farklar |
-| 5 | [Sürüm Geçmişi](changelog.md) | Sürümler ve öne çıkan değişiklikler |
+| 4 | [Yönetim ve Kaldırma](management.md) | Tema değiştirme, işlev kapatma, tam kaldırma, kurulum ayak izi |
+| 5 | [Mimari ve Değişiklikler](internals.md) | İki seviyeli kabuk, temel temadan dosya bazında farklar |
+| 6 | [Sürüm Geçmişi](changelog.md) | Sürümler ve öne çıkan değişiklikler |
 
 ---
 
@@ -33,7 +34,7 @@ ikonlar, yalnız light tema.
 | Gerçek-zamanlı grafikler | Palete çekildi (kırmızı/turuncu/mavi/yeşil yerine adaçayı tonları) |
 | Uyumluluk | OpenWrt 23.05+, modern tarayıcılar |
 | Lisans | Apache-2.0 |
-| Sürüm | 1.0.0-13 |
+| Sürüm | 1.0.0-14 |
 
 ---
 

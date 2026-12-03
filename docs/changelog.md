@@ -7,6 +7,13 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-14
+
+### Doküman
+- "Yönetim ve Kaldırma" sayfası eklendi (`docs/management.md`): tema değiştirme,
+  realtime ApexCharts'ı kapatma, tam kaldırma, kurulum ayak izi ve işlev→dosya
+  referansı.
+
 ## 1.0.0-13
 
 ### Değişti
