@@ -20,6 +20,7 @@
 - [Özellikler](#özellikler)
 - [Önizleme](#önizleme)
 - [Hızlı kurulum](#hızlı-kurulum)
+- [Kaldırma](#kaldırma)
 - [Dokümantasyon](#dokümantasyon)
 - [Uyumluluk](#uyumluluk)
 - [Lisans](#lisans)
@@ -34,8 +35,13 @@
   **Montserrat** font, **Lucide** ikonlar.
 - **Yalnız light** tema; dark mod yok.
 - **Saf LuCI teması** — hiçbir modem/5G (h173) çağrısı yoktur.
-- **Palet uyumlu gerçek-zamanlı grafikler**: Status → Realtime Graphs, LuCI'nin
-  varsayılan kırmızı/turuncu/mavi/yeşil renkleri yerine adaçayı tonlarında çizilir.
+- **Baştan sona palet tutarlılığı**: butonlar, aktif başlıklar ve tüm metinler
+  okunur palet tonlarında (WCAG AA); renkli zeminlerde kırık beyaz yazı.
+- **ApexCharts realtime grafikleri**: Status → Realtime Graphs (Load / Bandwidth /
+  Wireless / Connections) üst üste binen dolu alanlar yerine ayrık palet renkli
+  çizgi grafikleriyle gösterilir.
+- **Palet uyumlu kanal analizi ve günlük konsolu**: SSID/zone renkleri palete
+  boyanır; System Log konsolu kırık beyaz zemin + ink metin.
 - Masaüstü + mobil (iki seviye de yatay kaydırılır).
 
 ---
@@ -57,9 +63,20 @@ wget -qO- https://raw.githubusercontent.com/ulas/luci-theme-hx21/main/install.sh
   | REPO=ulas/luci-theme-hx21 sh
 ```
 
-Ardından **System → Design → HX21** ve tarayıcıda **Ctrl+F5**.
+Ardından **System → Design → HX21** ve tarayıcıda **Ctrl+Shift+R**.
 
-Diğer yöntemler (OpenWrt paketi, elle kopyalama) için
+## Kaldırma
+
+Kurulumla aynı şekilde, tek satır:
+
+```sh
+wget -qO- https://raw.githubusercontent.com/ulas/luci-theme-hx21/main/uninstall.sh | sh
+```
+
+Betik aktif temayı geri alır, yalnız temaya ait dosyaları siler ve önbelleği
+temizler. Ayrıntılar için [Yönetim ve Kaldırma](docs/management.md).
+
+Diğer kurulum yöntemleri (OpenWrt paketi, elle kopyalama) için
 [Kurulum](docs/installation.md) sayfasına bakın.
 
 ---

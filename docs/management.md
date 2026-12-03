@@ -64,14 +64,14 @@ içinde olduğundan bundan etkilenmez.
 
 ### Kaldırma betiği (önerilen)
 
-Depoda hazır `uninstall.sh` vardır; aktif temayı geri alır, yalnız temaya ait
-dosyaları siler ve LuCI önbelleğini temizler:
+Kurulumla **aynı şekilde**, tek satır — router'a SSH ile bağlanıp:
 
 ```sh
-sh uninstall.sh
+wget -qO- https://raw.githubusercontent.com/ulas/luci-theme-hx21/main/uninstall.sh | sh
 ```
 
-Arşivden kurduysanız betik zaten paketin içindedir (`cd /tmp/hx21 && sh uninstall.sh`).
+Betik aktif temayı geri alır, yalnız temaya ait dosyaları siler ve LuCI
+önbelleğini temizler. Yerel kopyadan da çalıştırabilirsiniz (`sh uninstall.sh`).
 Sonra tarayıcıda **Ctrl+Shift+R**.
 
 ### Elle kaldırma
