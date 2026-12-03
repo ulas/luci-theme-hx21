@@ -146,6 +146,18 @@ değiştirmek için yalnız `primary_strong` değerini düzenleyip yeniden derle
 
 ---
 
+## Realtime grafikleri (ApexCharts)
+
+Status → Realtime Graphs sayfalarında (Load/Bandwidth/Wireless/Connections) LuCI'nin
+üst üste binen dolu-alan grafikleri, `realtime-apex.js` tarafından ApexCharts ÇİZGİ
+grafikleriyle değiştirilir: her seri ayrık palet renginde net bir çizgi. Veri aynı
+rpc'den (`luci.getRealtimeStats`) gelir. ApexCharts (`hx21/apexcharts.min.js`) yalnız
+bu sayfalarda yüklenir; kaynağı `.dev/vendor/apexcharts.min.js`, derlemede
+`copy:vendor` ile `hx21/`'e kopyalanır. Çizgi renkleri `realtime-apex.js` içindeki
+`PAL` dizisinden ayarlanır (koyu yeşil / kahve / adaçayı).
+
+---
+
 ## Dosya haritası
 
 | Ne | Dosya |

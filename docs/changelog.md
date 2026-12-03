@@ -7,6 +7,25 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-13
+
+### Değişti
+- Realtime ApexCharts çizgi renkleri tema paletine hizalandı: marka adaçayı
+  `#6D9886`, tan `#B39C76`, koyu adaçayı `#4A6B5D`.
+
+## 1.0.0-12
+
+### Değişti
+- **Realtime grafikleri ApexCharts çizgi grafiklerine çevrildi.** Load / Bandwidth
+  / Wireless / Connections sayfalarında LuCI'nin üst üste binen yarı-saydam ALAN
+  grafikleri yerine, her seri ayrık palet renginde net bir ÇİZGİ ile gösterilir
+  (katman bindirme sorunu çözüldü). Veri yerel grafiğin kullandığı aynı rpc'den
+  (`luci.getRealtimeStats`) alınır; anlık/ortalama/tepe tabloları olduğu gibi kalır.
+  Yeni `realtime-apex.js` modülü yerel grafik SVG'lerini (polyline id'lerinden
+  tanıyıp, arayüzü `[data-tab]`'tan alarak) bulup gizler, ApexCharts çizgi grafiği
+  koyar. ApexCharts yalnız realtime sayfalarında yüklenir. h173dash ile tutarlı
+  çizgi-grafik yaklaşımı.
+
 ## 1.0.0-11
 
 ### Değişti
