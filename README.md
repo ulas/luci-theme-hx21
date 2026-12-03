@@ -9,7 +9,7 @@
 ![OpenWrt](https://img.shields.io/badge/OpenWrt-23.05%2B-00B5E2)
 ![Lisans](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Tema](https://img.shields.io/badge/mod-light%20only-F6F6F6)
-![Sürüm](https://img.shields.io/badge/version-1.0.0--14-6D9886)
+![Sürüm](https://img.shields.io/badge/version-1.0.0--15-6D9886)
 
 </div>
 
@@ -37,9 +37,9 @@
 - **Saf LuCI teması** — hiçbir modem/5G (h173) çağrısı yoktur.
 - **Baştan sona palet tutarlılığı**: butonlar, aktif başlıklar ve tüm metinler
   okunur palet tonlarında (WCAG AA); renkli zeminlerde kırık beyaz yazı.
-- **ApexCharts realtime grafikleri**: Status → Realtime Graphs (Load / Bandwidth /
-  Wireless / Connections) üst üste binen dolu alanlar yerine ayrık palet renkli
-  çizgi grafikleriyle gösterilir.
+- **Hafif SVG çizgi grafikleri** (h173dash tarzı): Status → Realtime Graphs (Load /
+  Bandwidth / Wireless / Connections) üst üste binen dolu alanlar yerine ayrık tema
+  renkli çizgi grafikleriyle gösterilir; harici kütüphane yok.
 - **Palet uyumlu kanal analizi ve günlük konsolu**: SSID/zone renkleri palete
   boyanır; System Log konsolu kırık beyaz zemin + ink metin.
 - Masaüstü + mobil (iki seviye de yatay kaydırılır).

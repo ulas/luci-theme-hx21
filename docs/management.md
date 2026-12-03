@@ -9,7 +9,7 @@ Temayı değiştirme, tek tek işlevleri kapatma ve tamamen kaldırma.
 ## İçindekiler
 
 - [Tema değiştirme / başka temaya geçiş](#tema-değiştirme--başka-temaya-geçiş)
-- [Realtime ApexCharts grafiklerini kapatma](#realtime-apexcharts-grafiklerini-kapatma)
+- [Realtime çizgi grafiklerini kapatma](#realtime-çizgi-grafiklerini-kapatma)
 - [Tam kaldırma](#tam-kaldırma)
 - [Kurulum ayak izi (hangi dosya nerede)](#kurulum-ayak-izi-hangi-dosya-nerede)
 - [İşlev → dosya referansı](#işlev--dosya-referansı)
@@ -38,21 +38,20 @@ tarayıcıda **Ctrl+Shift+R**.
 
 ---
 
-## Realtime ApexCharts grafiklerini kapatma
+## Realtime çizgi grafiklerini kapatma
 
 Temayı koruyup yalnız realtime grafiklerini LuCI'nin yerel (SVG) grafiklerine
-döndürmek isterseniz, iki dosyayı kaldırmanız yeterli:
+döndürmek isterseniz, tek dosyayı kaldırmanız yeterli:
 
 ```sh
-rm -f /www/luci-static/hx21/apexcharts.min.js \
-      /www/luci-static/resources/realtime-apex.js
+rm -f /www/luci-static/resources/realtime-chart.js
 ```
 
 Konsolda zararsız bir "modül bulunamadı" uyarısını da önlemek için `footer.ut`'tan
 ilgili satırı kaldırabilirsiniz (isteğe bağlı):
 
 ```sh
-sed -i '/realtime-apex/d' /usr/share/ucode/luci/template/themes/hx21/footer.ut
+sed -i '/realtime-chart/d' /usr/share/ucode/luci/template/themes/hx21/footer.ut
 ```
 
 Ardından **Ctrl+Shift+R**. Kanal analizi ve diğer renk düzenlemeleri `menu-hx21.js`
@@ -90,14 +89,14 @@ rm -rf /www/luci-static/hx21
 rm -f  /www/luci-static/resources/menu-hx21.js \
        /www/luci-static/resources/sidebar-hx21.js \
        /www/luci-static/resources/router-hx21.js \
-       /www/luci-static/resources/realtime-apex.js
+       /www/luci-static/resources/realtime-chart.js
 rm -rf /usr/share/ucode/luci/template/themes/hx21
 rm -f  /etc/uci-defaults/30_luci-theme-hx21
 ```
 
 > **Not:** `/www/luci-static/resources/` klasörünü **tümüyle silmeyin** — orada
 > LuCI'nin kendi paylaşılan dosyaları da vardır. Yalnız yukarıda adı geçen
-> `*-hx21.js` ve `realtime-apex.js` dosyalarını silin.
+> `*-hx21.js` ve `realtime-chart.js` dosyalarını silin.
 
 Paket olarak (apk/ipk) kurduysanız kaldırma tek komuttur:
 
@@ -113,11 +112,11 @@ Kaldırmadan sonra **Ctrl+Shift+R**.
 
 | Konum | İçerik |
 |-------|--------|
-| `/www/luci-static/hx21/` | CSS (`main.css`, `login.css`), Montserrat fontları, ikonlar, görseller, `apexcharts.min.js`, `patches/` |
+| `/www/luci-static/hx21/` | CSS (`main.css`, `login.css`), Montserrat fontları, ikonlar, görseller, `patches/` |
 | `/www/luci-static/resources/menu-hx21.js` | İki seviyeli menü + türetilmiş renklerin palete boyanması |
 | `/www/luci-static/resources/sidebar-hx21.js` | Sol menü / mobil çekmece |
 | `/www/luci-static/resources/router-hx21.js` | (varsa) gezinme yardımcıları |
-| `/www/luci-static/resources/realtime-apex.js` | Realtime grafiklerini ApexCharts çizgi grafiğine çevirir |
+| `/www/luci-static/resources/realtime-chart.js` | Realtime grafiklerini hafif SVG çizgi grafiğine çevirir |
 | `/usr/share/ucode/luci/template/themes/hx21/` | `header.ut`, `footer.ut` (tema kabuğu) |
 | `/etc/uci-defaults/30_luci-theme-hx21` | İlk kurulumda temayı etkinleştiren tek seferlik betik (çalışınca kendini siler) |
 | uci: `luci.themes.HX21`, `luci.main.mediaurlbase` | Tema kaydı ve aktif tema |
@@ -132,7 +131,7 @@ Kaldırmadan sonra **Ctrl+Shift+R**.
 | Renkli zeminli buton/başlık tonu | `spec.js` → `primary_strong` |
 | Yerleşim / üst-sol menü | `.dev/src/media/_topbar.css`, `.dev/src/resource/menu-hx21.js` |
 | Türetilmiş renkler (kart/kanal/seri) | `menu-hx21.js` → `initPaletteRecolor()` |
-| Gerçek-zamanlı grafik (ApexCharts) | `.dev/src/resource/realtime-apex.js`, `.dev/vendor/apexcharts.min.js` |
+| Gerçek-zamanlı grafik (SVG) | `.dev/src/resource/realtime-chart.js` |
 | Günlük konsolu | `terminal` tokenları + `.dev/src/media/components/_syslog.css` |
 
 Ayrıntılı özelleştirme için [Yapılandırma ve Özelleştirme](customization.md), iç

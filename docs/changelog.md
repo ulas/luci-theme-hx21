@@ -7,6 +7,16 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-15
+
+### Değişti
+- **ApexCharts kaldırıldı; realtime grafikleri h173dash tarzı hafif saf-SVG çizgi
+  grafiklerine geçirildi.** 960K'lık harici kütüphane yerine `realtime-chart.js`
+  (h173dash LineChart portu): her seri ayrık tema renginde (adaçayı/tan/koyu adaçayı)
+  net bir çizgi + ince alan dolgusu, y ekseni etiketleri ve lejant son değerlerle.
+  Veri yine `luci.getRealtimeStats`'tan. `apexcharts.min.js` ve `copy:vendor` adımı
+  kaldırıldı.
+
 ## 1.0.0-14
 
 ### Doküman
