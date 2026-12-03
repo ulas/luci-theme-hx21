@@ -7,6 +7,16 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-11
+
+### Değişti
+- **Grafik tonları belirginleştirildi (tüm grafikler).** Kanal analizi ve
+  gerçek-zamanlı grafiklerde (Load/Bandwidth/Wireless/Connections) toprak palet
+  tonları birbirine çok yakın olduğundan ağlar/seriler ayırt edilemiyordu. Palet
+  ailesi korunarak tonlar soğuk (adaçayı) ve sıcak (tan) dönüşümlü, açıklık geniş
+  yayılmış yeni bir ayrık sete geçirildi; örtüşen alanlarda bile seriler net
+  ayrışıyor. Gerçek-zamanlı üçlü: koyu yeşil / tan / açık adaçayı.
+
 ## 1.0.0-10
 
 ### Değişti

@@ -106,8 +106,14 @@ tekrar boyanır; nötr renkler (siyah ızgara, `#eee` etiketler) korunur. Kullan
 sekiz ton:
 
 ```
-#6D9886  #5C8674  #B39C76  #8FB3A4  #A6885F  #4A6B5D  #C7B495  #7FA592
+#185A44  #D8C09D  #518F77  #7B5E2E  #8DBAA7  #AF946A  #35745D  #94784C
 ```
+
+Tonlar toprak paleti içinde kalmakla birlikte **belirgin ayrışacak** sırada
+seçilir: soğuk (adaçayı, hue 167) ve sıcak (tan, hue 78) dönüşümlü, açıklık geniş
+yayılmış — böylece grafiklerde örtüşen/komşu seriler net ayırt edilir. Aynı ayrık
+üçlü (koyu yeşil / tan / açık adaçayı) gerçek-zamanlı grafiklerde de kullanılır
+(`_shared.css`).
 
 Bu yöntem fonksiyon yaması yerine DOM üzerinde çalıştığı için zamanlama yarışı
 yoktur ve LuCI güncellemelerine dayanır. Tonları/sayısını değiştirmek için
