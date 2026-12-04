@@ -7,6 +7,16 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-22
+
+### Değişti
+- **Memory/Storage göstergeleri "rafine yatay metre"ye çevrildi.** LuCI progressbar'ları
+  (Total Available/Used/Buffered/Cached, Disk/Temp) artık net adaçayı dolgu + değeri
+  çubuğun DIŞINDA (sağda, her zaman okunur) gösterir; soluk gradyan ve çubuk üstündeki
+  örtüşen yazı kalktı. `menu-hx21.js` barı `.hx21-meter` içine sarmalayıp değeri ayrı
+  bir etikete taşır; LuCI barı yerinde güncellediğinden (width + title) MutationObserver
+  `title` değişimini izleyip değeri senkronlar — ekstra polling yok, canlı güncelleme korunur.
+
 ## 1.0.0-21
 
 ### Değişti
