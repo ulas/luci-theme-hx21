@@ -146,15 +146,18 @@ değiştirmek için yalnız `primary_strong` değerini düzenleyip yeniden derle
 
 ---
 
-## Realtime grafikleri (SVG çizgi — h173dash tarzı)
+## Realtime grafikleri (OpenWrt orijinal — paletle boyanmış)
 
-Status → Realtime Graphs sayfalarında (Load/Bandwidth/Wireless/Connections) LuCI'nin
-üst üste binen dolu-alan grafikleri, `realtime-chart.js` tarafından **hafif saf-SVG
-çizgi grafikleriyle** değiştirilir (h173dash'teki LineChart tarzı): her seri ayrık
-tema renginde net bir çizgi (ince alan dolgusuyla). Harici kütüphane yoktur. Veri
-aynı rpc'den (`luci.getRealtimeStats`) gelir; anlık/ortalama/tepe tabloları kalır.
-Çizgi renkleri `realtime-chart.js` içindeki `PAL` dizisinden ayarlanır (adaçayı
-`#6D9886` / tan `#B39C76` / koyu adaçayı `#4A6B5D`).
+Status → Realtime Graphs sayfalarında (Load/Bandwidth/Wireless/Connections) OpenWrt'nin
+**orijinal grafikleri olduğu gibi** kullanılır (en hızlı yükleme, ekstra modül yok);
+yalnızca renkleri tema paletine çevrilir. Her seri kimliğiyle (`#load01/#load05/#load15`,
+`#rx/#tx`, `#rssi/#noise/#rate`, `#tcp/#udp/#other`) `.dev/src/media/_shared.css`
+içinde palet tonuna eşlenir (koyu yeşil `#185A44` / tan `#AF946A` / açık adaçayı
+`#8DBAA7`). Üst üste binen dolu alanlar karışmasın diye dolgu opaklığı düşürülür
+(`fill-opacity:0.14`) ve çizgi kalınlaştırılır (`stroke-width:1.8`), böylece her seri
+net ayrık renkli bir çizgiyle ayırt edilir. Kanal analizi SVG'sinin türetilmiş
+(derive_color) renkleri ise `menu-hx21.js` → `initPaletteRecolor()` tarafından DOM
+üzerinde palete çevrilir ve siyah gradyan örtüsü kaldırılır.
 
 ---
 

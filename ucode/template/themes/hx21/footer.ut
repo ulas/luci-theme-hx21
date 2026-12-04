@@ -15,7 +15,6 @@
         window.Hx21Sidebar = m;
       });
       L.require('menu-hx21');
-      L.require('realtime-chart');
     </script>
     {% endif %}
   </body>

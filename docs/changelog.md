@@ -7,6 +7,22 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-18
+
+### Değişti
+- **Realtime grafikleri OpenWrt orijinaline döndü.** Özel saf-SVG çizgi-grafik modülü
+  (`realtime-chart.js`) kaldırıldı — sayfa artık çok daha hızlı yükleniyor, grafik
+  takası (FOUC) yok. Grafikler OpenWrt'nin orijinal çizimleridir; yalnızca renkleri
+  ID bazlı CSS ile tema paletine çevrilir (`#load01/#rx/#rssi/#rate/#tcp` → koyu yeşil,
+  `#load05/#tx/#udp` → tan, `#load15/#noise/#other` → açık adaçayı). Dolgu opaklığı
+  düşük (0.14), çizgi kalın (1.8) tutularak üst üste binen seriler ayrık kalır.
+  Kablosuz **hız** grafiği (`#rate`) de palete eklendi. Kanal analizi renkleri
+  `menu-hx21.js` DOM taramasıyla palete çevrilmeye devam eder (siyah gradyan kaldırılır).
+
+### Kaldırıldı
+- Native grafik SVG'sini erken gizleyen FOUC kuralı (`_shared.css`) — artık grafik
+  takası olmadığından gereksiz ve zararlıydı.
+
 ## 1.0.0-17
 
 ### Düzeltildi
