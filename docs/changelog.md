@@ -7,6 +7,30 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-25
+
+### Değişti
+- **Memory göstergesi her fonksiyon için ayrı çubuk + lejant oldu.** Tek birleşik
+  yığılmış çubukta hepsi gösterilemiyordu (Total Available dışarıda kalıyor, Buffered
+  %0 görünmüyordu); artık her metrik (Total Available, Used, Buffered, Cached) kendi
+  ince çubuğu + lejantı: başlık + dolgu + "değer / toplam (%)" satırı. Storage da
+  birebir aynı dilde (Disk space, Temp space). Birleştirme ve etiket eşleştirmesi
+  kalktı → dil-bağımsız. Orijinal satırlar gizli, LuCI yerinde güncelliyor,
+  MutationObserver senkronluyor — ekstra polling yok.
+
+## 1.0.0-24
+
+### Değişti
+- **Memory/Storage göstergeleri MİNİMAL yığılmış çubuğa çevrildi (tasarım bütünlüğü).**
+  Bellek artık tek ince yığılmış çubuk + lejant: Used/Cached/Buffered segmentleri +
+  hesaplanan Free (Total Available türetilmiş/örtüşen olduğu için segment değil).
+  Segment değerleri `title`'daki gerçek değerden gösterilir, Free = toplam − (used+
+  cached+buffered). Depolama (ayrı bölümler) aynı görsel dilde: her disk kendi
+  Used/Free yığılmış çubuğu + lejantı (üstte bölüm adı), Free = toplam − used.
+  Orijinal satırlar gizlenir, LuCI yerinde güncellemeye devam
+  eder, MutationObserver senkronlar — ekstra polling yok. (Donut "çok yer tutuyor"
+  bulunduğu için daha minimal C tipine geçildi.)
+
 ## 1.0.0-23
 
 ### Değişti
