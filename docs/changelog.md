@@ -7,6 +7,17 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-26
+
+### Düzeltildi
+- **Memory/Storage göstergesi cihazda hiç uygulanmıyordu — hedefleme düzeltildi.**
+  1.0.0-24'te dönüşüm `.ifacebox-body` kapsayıcısını tarıyordu; Overview'de bellek/
+  depolama içeriği `.cbi-section` içinde ve tablo satırları olarak geldiğinden hiç
+  eşleşmiyor, LuCI'nin orijinal çubukları kalıyordu. Artık `.cbi-progressbar`'lar
+  doğrudan taranıp tablolarına göre gruplanıyor; orijinal tablo gizlenip (DOM'da
+  kalır, LuCI yerinde günceller) her metrik kendi blok göstergesine çevriliyor.
+  (Donut sürümünde bu sorun yoktu; C'ye geçerken kapsayıcı adına güvenilmişti.)
+
 ## 1.0.0-25
 
 ### Değişti
