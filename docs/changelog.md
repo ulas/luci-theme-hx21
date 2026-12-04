@@ -7,15 +7,16 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
-## 1.0.0-22
+## 1.0.0-23
 
 ### Değişti
-- **Memory/Storage göstergeleri "rafine yatay metre"ye çevrildi.** LuCI progressbar'ları
-  (Total Available/Used/Buffered/Cached, Disk/Temp) artık net adaçayı dolgu + değeri
-  çubuğun DIŞINDA (sağda, her zaman okunur) gösterir; soluk gradyan ve çubuk üstündeki
-  örtüşen yazı kalktı. `menu-hx21.js` barı `.hx21-meter` içine sarmalayıp değeri ayrı
-  bir etikete taşır; LuCI barı yerinde güncellediğinden (width + title) MutationObserver
-  `title` değişimini izleyip değeri senkronlar — ekstra polling yok, canlı güncelleme korunur.
+- **Memory/Storage göstergeleri DONUT (dairesel) tipe çevrildi.** Uzun yatay çubuklar
+  yerine her metrik kompakt bir halka: açık track + net adaçayı yay, ortada yüzde,
+  altında etiket ve değer; kartlar bölüm başına yatay ızgarada (Memory 4'lü, Storage 2'li).
+  Orijinal progressbar satırı gizlenir ama DOM'da kalır; LuCI barı yerinde güncellediğinden
+  (width + title) MutationObserver `title`/`style` değişimini izleyip donut yayını ve yüzdeyi
+  senkronlar — ekstra polling yok, canlı güncelleme korunur. (1.0.0-22'deki yatay metre
+  "çok uzun" bulunduğu için donut'a geçildi.)
 
 ## 1.0.0-21
 
