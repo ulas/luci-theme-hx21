@@ -7,6 +7,28 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/) esinli;
 sürümleme `PKG_VERSION-PKG_RELEASE`.
 
+## 1.0.0-21
+
+### Değişti
+- **LuCI aygıt ikonları Lucide'a çevrildi.** Arayüz/kablosuz kartlarındaki
+  OpenWrt'nin klasik mavi içerik ikonları (ethernet, bridge, switch, wifi/anten,
+  sinyal, tunnel, wireguard, vlan, vrf, alias, port durum) artık tema ikonlarıyla
+  gösterilir: `/resources/icons/<tip>.svg` DOM taramasında Lucide karşılığıyla
+  (ethernet→RJ45 port, bridge→waypoints, wifi/signal→wifi, tunnel→spline, …)
+  değiştirilir ve mürekkebe düzleştirilir. Bilinmeyen tip (loading spinner vb.)
+  dokunulmadan bırakılır; swap idempotenttir (yeniden render'da gözlemci tekrar
+  uygular). Harita tek yerde: `menu-hx21.js` → `DEV_ICON_MAP`.
+
+## 1.0.0-20
+
+### Eklendi
+- **Sol menü (ikinci seviye) ikonları.** Sidebar alt-sayfaları artık her satırda
+  Lucide ikonuyla gelir (Overview→pano, Routing→rota, Firewall→kalkan, System Log→
+  günlük, Processes→işlemci, Channel Analysis→sinyal, Realtime Graphs→grafik, vb.).
+  Eşleşmeyen bir düğüm bölümün kendi ikonuna düşer, yani hiçbir satır ikonsuz/kırık
+  kalmaz. İkon üst menüyle aynı stilde (siyaha düzleştirilmiş, pasifte %65 opaklık,
+  aktif/hover'da tam). Haritalar tek yerde: `menu-hx21.js` → `SUB_ICON_MAP`.
+
 ## 1.0.0-19
 
 ### Düzeltildi
